@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>飛びこめ！テラリウム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12474d">
+  <meta name="description" content="瓶の中に世界を作って、小さくなって飛びこむゲームです。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="飛びこめ！テラリウム">
+  <meta property="og:description" content="瓶の中に世界を作って、小さくなって飛びこむゲームです。">
+  <meta property="og:url" content="https://glico800.github.io/iori-tobikome-terrarium/">
+  <meta property="og:image" content="https://glico800.github.io/iori-tobikome-terrarium/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-scene="title">
+  <!-- 部屋も 瓶も 生き物も ぜんぶ この canvas に かく -->
+  <canvas id="cv" role="img" aria-label="机の上の大きな瓶。中に小さな世界がある"></canvas>
+
+  <!-- さいしょの 画面 -->
+  <section id="title">
+    <h1><span>飛びこめ！</span><span>テラリウム</span></h1>
+    <button id="go" class="big" type="button">はじめる</button>
+  </section>
+
+  <!-- 上の ボタン -->
+  <div id="top">
+    <button id="goal" class="chip" type="button"></button>
+    <button id="set" class="chip" type="button">バイオーム</button>
+    <button id="night" class="chip" type="button">夜にする</button>
+    <button id="undo" class="chip" type="button">戻す</button>
+    <button id="fresh" class="chip" type="button">新しい瓶</button>
+    <button id="mute" class="chip" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </div>
+
+  <div id="sets" hidden></div>
+
+  <!-- 左: 流しこむ もの（数字キー） -->
+  <nav id="tools" aria-label="流しこむもの"></nav>
+  <div id="takara" aria-label="見つけた宝物"></div>
+
+  <!-- 下: 生き物の キーボード（A〜Z） -->
+  <div id="keys"></div>
+  <button id="enter" type="button"><b>Enter</b><span>中に入る</span></button>
+
+  <!-- 瓶の 中に いるとき。キーの 絵は 押しても 使える -->
+  <div id="pad">
+    <button type="button" data-k="ArrowLeft"><b>←</b><span>左</span></button>
+    <button type="button" data-k="ArrowRight"><b>→</b><span>右</span></button>
+    <button type="button" data-k="ArrowUp"><b>↑</b><span>ジャンプ</span></button>
+    <button type="button" data-k="ArrowDown"><b>↓</b><span>掘る</span></button>
+    <button type="button" data-k="Space" class="wide"><b>スペース</b><span id="rideT">乗る</span></button>
+    <button type="button" data-k="Enter" class="wide"><b>Enter</b><span>外に出る</span></button>
+  </div>
+
+  <div id="card" role="status"></div>
+</main>
+<script src="ikimono.js"></script>
+<script src="bin.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
